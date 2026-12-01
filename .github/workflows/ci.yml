@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg (used to generate and decode test audio)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Typecheck
+        run: uv run mypy
+      - name: Test
+        run: uv run pytest --cov=whisper_batch --cov-report=term-missing
+      - name: Build
+        run: uv build
+
+  test-without-ffmpeg:
+    # ffmpeg-dependent tests must skip cleanly when ffmpeg is absent.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Hide ffmpeg if the runner image ships it
+        run: |
+          for b in ffmpeg ffprobe; do
+            p="$(command -v "$b" || true)"
+            if [ -n "$p" ]; then sudo mv "$p" "$p.hidden"; fi
+          done
+      - run: uv run pytest -rs
