@@ -4,8 +4,7 @@
 ffmpeg audio extraction, chunking of long files, parallel workers, retries, and a
 resumable manifest. Writes TXT, SRT, VTT and JSON.
 
-> Package name `whisper-batch` on PyPI: availability `[to verify before publishing]`.
-> Not yet published. Install from source for now.
+> Not yet published to PyPI; install from GitHub as shown below. The PyPI package name will be confirmed at the first release.
 
 ## Why
 
@@ -25,7 +24,8 @@ The core has **no runtime Python dependencies**. Backends are optional.
 ## Install
 
 ```bash
-# from a checkout
+pip install "git+https://github.com/anandprivate06/whisper-batch"
+# or from a checkout
 uv pip install ".[faster-whisper]"   # local transcription (downloads a model on first use)
 uv pip install .                     # core only: use the OpenAI-compatible backend
 ```

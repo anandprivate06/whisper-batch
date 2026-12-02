@@ -28,6 +28,10 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.urls]
+Homepage = "https://github.com/anandprivate06/whisper-batch"
+Issues = "https://github.com/anandprivate06/whisper-batch/issues"
+
 [project.optional-dependencies]
 # Local transcription with CTranslate2-based Whisper.
 faster-whisper = ["faster-whisper>=1.0"]
