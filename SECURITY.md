@@ -8,7 +8,7 @@ Only the latest released version receives fixes while the project is in 0.x.
 
 Please **do not open a public issue** for security problems. Use GitHub's private
 vulnerability reporting ("Report a vulnerability" on the repository's Security tab).
-Contact address: `[TBD]`.
+Contact address: hello@vexlari.tech.
 
 Include a description, steps to reproduce (with generated or public-domain media), and the
 impact. We aim to acknowledge reports within 7 days.
